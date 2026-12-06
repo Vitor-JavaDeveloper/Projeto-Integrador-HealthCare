@@ -1,0 +1,3 @@
+# compilacao do maven e arquivos temporarios
+target/
+.docker_ligado_pelo_healthcare

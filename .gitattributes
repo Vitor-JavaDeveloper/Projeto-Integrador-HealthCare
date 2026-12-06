@@ -1,0 +1,2 @@
+# arquivos .bat precisam de CRLF no Windows, senao os labels/goto podem falhar
+*.bat text eol=crlf
