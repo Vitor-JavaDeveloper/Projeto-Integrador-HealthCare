@@ -9,8 +9,11 @@ h1, h2, h3 { margin: 0; }
 h2 { font-size: 24px; }
 h3 { font-size: 15px; margin-bottom: 12px; }
 h3 small { font-weight: normal; color: #64748b; margin-left: 8px; }
-.sub { color: #64748b; margin: 4px 0 20px; }
+.sub { color: #475569; margin: 4px 0 20px; }
 [hidden] { display: none !important; }
+.skip-link { position: absolute; left: -9999px; top: 8px; background: #0284c7; color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 1000; text-decoration: none; font-weight: 600; }
+.skip-link:focus { left: 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
 
 /* ---------- botoes e campos ---------- */
 .btn { border: 1px solid #cbd5e1; background: #fff; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
@@ -33,7 +36,7 @@ small.erro { display: block; color: #dc2626; font-weight: normal; min-height: 16
 .login-card { background: #fff; width: 360px; padding: 32px; border-radius: 10px; box-shadow: 0 4px 20px #0f172a14; text-align: center; }
 .login-card label { text-align: left; margin-bottom: 14px; }
 .login-card h1 { font-size: 22px; }
-.dica { color: #94a3b8; font-size: 12px; margin-top: 14px; }
+.dica { color: #475569; font-size: 12px; margin-top: 14px; }
 .logo-circulo { width: 48px; height: 48px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: inline-grid; place-items: center; font-size: 24px; margin-bottom: 8px; }
 .logo-circulo.pequeno { width: 34px; height: 34px; font-size: 17px; margin: 0 8px 0 0; }
 
@@ -66,7 +69,7 @@ td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; }
 .direita { text-align: right; }
 td.direita .btn { margin-left: 4px; }
 tr.em-atendimento { background: #f0f9ff; }
-.vazio { text-align: center; color: #94a3b8; padding: 24px; }
+.vazio { text-align: center; color: #475569; padding: 24px; }
 .aviso { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 .aviso.erro { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
 .atrasado { color: #dc2626; font-weight: 600; }
@@ -75,7 +78,7 @@ tr.em-atendimento { background: #f0f9ff; }
 .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
 .g-EMERGENCIA { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 .g-MUITO_URGENTE { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
-.g-URGENTE { background: #fef9c3; color: #a16207; border-color: #fde68a; }
+.g-URGENTE { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
 .g-POUCO_URGENTE { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
 .g-NAO_URGENTE { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
 .disp-sim { background: #dcfce7; color: #15803d; }
