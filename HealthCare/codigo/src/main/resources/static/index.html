@@ -14,16 +14,17 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+<a href="#conteudoPrincipal" class="skip-link">Pular para o conteúdo principal</a>
 
 <!-- ===================== tela de login (rf06) ===================== -->
 <div id="telaLogin" class="login-fundo">
   <form id="formLogin" class="login-card" novalidate>
-    <div class="logo-circulo">&#x2661;</div>
+    <div class="logo-circulo" aria-hidden="true">&#x2661;</div>
     <h1>HealthCare</h1>
     <p class="sub">Controle de Triagem Hospitalar</p>
     <label>Usuário <input name="login" placeholder="Digite seu usuário" autocomplete="username" required></label>
     <label>Senha <input name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required></label>
-    <p id="erroLogin" class="msg-erro"></p>
+    <p id="erroLogin" class="msg-erro" role="alert" aria-live="assertive"></p>
     <button class="btn primario largo">Entrar</button>
     <p class="dica">Usuários de teste: admin, recepcao, enfermeiro, medico (senha: nome + 123)</p>
   </form>
@@ -34,8 +35,8 @@
 
   <!-- menu lateral: os itens aparecem conforme o perfil do usuario -->
   <aside class="lateral">
-    <div class="marca"><span class="logo-circulo pequeno">&#x2661;</span> HealthCare</div>
-    <nav id="menu"></nav>
+    <div class="marca"><span class="logo-circulo pequeno" aria-hidden="true">&#x2661;</span> HealthCare</div>
+    <nav id="menu" aria-label="Menu principal"></nav>
     <div class="usuario-box">
       <b id="nomeUsuario"></b>
       <small id="perfilUsuario"></small>
@@ -43,8 +44,8 @@
     </div>
   </aside>
 
-  <main class="conteudo">
-    <div id="aviso" class="aviso" hidden></div>
+  <main id="conteudoPrincipal" class="conteudo" tabindex="-1">
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
 
     <!-- ========== fila de atendimento (rf04, hu03, hu08) ========== -->
     <section class="tela" id="tela-fila">
@@ -87,7 +88,7 @@
       </form>
 
       <div class="card sem-padding">
-        <div class="barra"><h3>Pacientes cadastrados</h3><input id="buscaPaciente" placeholder="Buscar por nome ou CPF"></div>
+        <div class="barra"><h3>Pacientes cadastrados</h3><input id="buscaPaciente" aria-label="Buscar paciente por nome ou CPF" placeholder="Buscar por nome ou CPF"></div>
         <table>
           <thead><tr><th>Nome</th><th>CPF</th><th>Nascimento</th><th>Idade</th><th>Telefone</th><th class="direita">Ações</th></tr></thead>
           <tbody id="tabelaPacientes"></tbody>
@@ -140,14 +141,14 @@
           <label>Médico responsável (opcional)
             <select name="medicoId" id="selectMedico"><option value="">Definir quando o médico chamar</option></select></label>
         </div>
-        <div class="lado-gravidade">
-          <b>Nível de Gravidade *</b>
+        <div class="lado-gravidade" role="radiogroup" aria-labelledby="lblGravidade">
+          <b id="lblGravidade">Nível de Gravidade *</b>
           <label class="radio g-EMERGENCIA"><input type="radio" name="gravidade" value="EMERGENCIA"> Emergência</label>
           <label class="radio g-MUITO_URGENTE"><input type="radio" name="gravidade" value="MUITO_URGENTE"> Muito Urgente</label>
           <label class="radio g-URGENTE"><input type="radio" name="gravidade" value="URGENTE"> Urgente</label>
           <label class="radio g-POUCO_URGENTE"><input type="radio" name="gravidade" value="POUCO_URGENTE"> Pouco Urgente</label>
           <label class="radio g-NAO_URGENTE"><input type="radio" name="gravidade" value="NAO_URGENTE"> Não Urgente</label>
-          <small class="erro" data-campo="gravidade"></small>
+          <small class="erro" data-campo="gravidade" aria-live="polite"></small>
           <button class="btn primario largo">Salvar Ficha</button>
         </div>
       </form>
@@ -158,7 +159,7 @@
       <h2>Histórico do Paciente</h2>
       <p class="sub">Consulte os registros médicos e consultas anteriores.</p>
       <div class="card barra">
-        <select id="selectHistorico"><option value="">Escolha um paciente...</option></select>
+        <select id="selectHistorico" aria-label="Selecionar paciente para consultar histórico"><option value="">Escolha um paciente...</option></select>
       </div>
       <div id="historicoConteudo"></div>
     </section>
